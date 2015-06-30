@@ -6,7 +6,7 @@ Routing is conceptually very easy.
 
 The web application frameworks work off the `http` protocol.
 
-In the internet architecture, most protocols are a type of `Client-Server` model.
+In the internet architecture, most protocols are examples of `Client-Server` model.
 
 Again, the client-server model is built on a request-response model.
 
