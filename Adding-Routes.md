@@ -57,9 +57,11 @@ The route configuration object can take in 5 properties.
 
 Let's create a basic route. A default/base/home route.
 
+```gerkhin
 Given our server's up
 When a request comes to the server's '/' endpoint
 Then we should serve the text message "Cause, i'm happy!"
+```
 
 That might be the business case we are trying to address.
 
