@@ -88,13 +88,14 @@ console.log("Cause i'm hapi", hapi);
 var server = new hapi.Server();
 
 var serverProps = _.keys(server);
-console.log(serverProps);
+console.log('Server object properties', serverProps);
 
 ```
-
 ```
 npm install lodash --save
 node index.js
+
+Server object properties
 
 [ '_settings',
   '_caches',
@@ -132,3 +133,87 @@ node index.js
   'views',
   'render' ]
 ```
+
+That's great! All the Server object `instance properties` are listed out to us.
+We could also have used `Object.keys` instead of the lodash keys method.
+Usually, in a constructor function pattern, the methods are stored on the `prototype`.
+Let's see what kind of `operations` are available on a `hapi server instance`.
+
+var hapi = require('hapi');
+var _ = require('lodash');
+console.log("Cause i'm hapi", hapi);
+
+var server = new hapi.Server();
+
+var serverPrototype = hapi.Server.prototype;
+console.log('Server prototype members', serverPrototype);
+
+```sh
+
+node index.js
+Server prototype members { _createCache: [Function],
+  connection: [Function],
+  start: [Function],
+  stop: [Function] }
+
+```
+
+There you go! 3 members.
+
+Thou can `start` a server.
+Thou can `stop` a server.
+Thou can specify `connection` information.
+
+Intuitively, we would specify a connection first, and then start a server.
+
+So let's go read some docs and specify a connection and start the server.
+
+http://hapijs.com/api#server
+http://hapijs.com/api#serverconnectionoptions
+
+The smallest object we need to specify would be 
+
+```js
+var connectionOptions = {port : 9000}
+```
+
+Let's just do that. Specify connection information to the server. And run the server.
+
+```js
+var hapi = require('hapi');
+
+var server = new hapi.Server();
+
+var connectionOptions = {port : 9001};
+
+server.connection(connectionOptions);
+
+server.start();
+
+```
+
+
+```sh
+node index.js
+```
+
+The program keeps running! Nothing happens.
+It's an indication we can go point to the browser and hit up the server. Yay!
+However, we can pass a `callback` function to specify what needs to be done after the server starts.
+We can just log something to indicate that the server has started, for instance.
+
+```js
+server.start(function (){
+  console.log("Server has started! ", connectionOptions);
+});
+```
+
+Hitting up http://localhost:9001 results in:
+
+```json
+{"statusCode":404,"error":"Not Found"}
+```
+Awesome! Our server is responding in some way.
+
+
+
