@@ -92,3 +92,43 @@ console.log(serverProps);
 
 ```
 
+```
+npm install lodash --save
+node index.js
+
+[ '_settings',
+  '_caches',
+  '_handlers',
+  '_methods',
+  '_events',
+  '_dependencies',
+  '_afters',
+  '_heavy',
+  '_mime',
+  '_replier',
+  '_requestor',
+  '_decorations',
+  '_plugins',
+  '_app',
+  'domain',
+  '_maxListeners',
+  '_sources',
+  'root',
+  'app',
+  'connections',
+  'load',
+  'methods',
+  'mime',
+  'plugins',
+  'settings',
+  'version',
+  'realm',
+  'auth',
+  'info',
+  'inject',
+  'listener',
+  'lookup',
+  'match',
+  'views',
+  'render' ]
+```
