@@ -215,6 +215,9 @@ Hitting up http://localhost:9001 results in:
 Awesome! Our server is responding in some way.
 
 This is all cool. Our final getting started code should look clean.
+A good technique is to try and avoid `inline anonymous functions`.
+We can create a function outside and name it `onStart`, to reflect the thing we
+are doing. This would be a great help in identifying an issue inside a `callstack`.
 
 ```js
 var hapi = require('hapi');
