@@ -55,6 +55,15 @@ The route configuration object can take in 5 properties.
 |config|Define a configuration object, specifying additional route options|
 |vhost|Define a specific host to limit serving requests|
 
+Let's create a basic route. A default/base/home route.
+
+Given our server's up
+When a request comes to the server's '/' endpoint
+Then we should serve the text message "Cause, i'm happy!"
+
+That might be the business case we are trying to address.
+
+
 
 
 
