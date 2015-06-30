@@ -139,6 +139,7 @@ We could also have used `Object.keys` instead of the lodash keys method.
 Usually, in a constructor function pattern, the methods are stored on the `prototype`.
 Let's see what kind of `operations` are available on a `hapi server instance`.
 
+```js
 var hapi = require('hapi');
 var _ = require('lodash');
 console.log("Cause i'm hapi", hapi);
@@ -147,6 +148,8 @@ var server = new hapi.Server();
 
 var serverPrototype = hapi.Server.prototype;
 console.log('Server prototype members', serverPrototype);
+
+```js
 
 ```sh
 
@@ -168,8 +171,8 @@ Intuitively, we would specify a connection first, and then start a server.
 
 So let's go read some docs and specify a connection and start the server.
 
-http://hapijs.com/api#server
-http://hapijs.com/api#serverconnectionoptions
+* http://hapijs.com/api#server
+* http://hapijs.com/api#serverconnectionoptions
 
 The smallest object we need to specify would be 
 
@@ -183,15 +186,11 @@ Let's just do that. Specify connection information to the server. And run the se
 var hapi = require('hapi');
 
 var server = new hapi.Server();
-
 var connectionOptions = {port : 9001};
-
 server.connection(connectionOptions);
-
 server.start();
 
 ```
-
 
 ```sh
 node index.js
@@ -215,11 +214,26 @@ Hitting up http://localhost:9001 results in:
 ```
 Awesome! Our server is responding in some way.
 
-This is all cool. 
+This is all cool. Our final getting started code should look clean.
+
+```js
+var hapi = require('hapi');
+
+var server = new hapi.Server();
+var connectionOptions = {port : 9001};
+server.connection(connectionOptions);
+
+function onStart(){
+  console.log("Server has started! ", connectionOptions);
+}
+
+server.start(onStart);
+
+```
 
 We can go and check how `Server` is implemented in the hapi codebase.
 
-https://github.com/hapijs/hapi/blob/master/lib/server.js
+* https://github.com/hapijs/hapi/blob/master/lib/server.js
 
 We will continue our `pursuit of hapi-ness`.
 
