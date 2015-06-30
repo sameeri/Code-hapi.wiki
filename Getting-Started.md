@@ -215,5 +215,12 @@ Hitting up http://localhost:9001 results in:
 ```
 Awesome! Our server is responding in some way.
 
+This is all cool. 
+
+We can go and check how `Server` is implemented in the hapi codebase.
+
+https://github.com/hapijs/hapi/blob/master/lib/server.js
+
+We will continue our `pursuit of hapi-ness`.
 
 
