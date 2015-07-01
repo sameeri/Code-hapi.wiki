@@ -174,5 +174,54 @@ A bit of `hapi`-ness.
 
 We can refer to the hapijs docs here : http://hapijs.com/api#path-parameters
 
-This is all good but we can see that whenever we have a new resource, we have to remember to add the route to the routes.js file. It would be way cool, if the routes.js file can just go read the directory structure and add the routes by itself. Then we need never touch routes.js file again. Awesomeness! 
+This is all good but we can see that whenever we have a new resource, we have to remember to add the route to the routes.js file. It would be way cool, if the routes.js file can just go read the directory structure and add the routes by itself. Then we need never touch routes.js file again. 
+
+Let's try to psuedo represent what we want to do.
+
+```sh
+Find all the resource directories in the `resources` folder.
+Grab the resource.js file using a require statement from each one of these.
+Put those in an array.
+Export the array.
+```
+
+In code, our new routes.js:
+
+```js
+var _ = require('lodash');
+
+var utilities = require('./lib/utilities');
+
+var resourceDirs = utilities.getDirectories('./resources');
+
+var routes = _.map(resourceDirs, function(resourceDir){
+    var routePath = './resources/' + resourceDir + '/resource.js';
+    var route = require(routePath);
+    return route;
+});
+
+module.exports = routes;
+
+```
+
+We have taken the responsibility of finding directory names and put it in a library file called utilities.
+
+```js
+var fs = require('fs'),
+    path = require('path'),
+    _ = require('lodash');
+
+function getDirectories(srcpath) {
+  function isDirectory(file) {
+    return fs.statSync(path.join(srcpath, file)).isDirectory();
+  }    
+  return _.filter(fs.readdirSync(srcpath), isDirectory);
+}
+
+module.exports = {
+    getDirectories : getDirectories
+}
+```
+
+Awesomeness! When we run our app, we should see all our routes/endpoints behaving as they were before we refactored to better code organization.
 
