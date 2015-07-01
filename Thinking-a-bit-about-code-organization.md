@@ -132,3 +132,5 @@ Now the application can serve up the new route.
 
 Simple! Very simple. 
 
+This is all good but we can see that whenever we have a new resource, we have to remember to add the route to the routes.js file. It would be way cool, if the routes.js file can just go read the directory structure and add the routes by itself. Then we need never touch routes.js file again. Awesomeness! 
+
