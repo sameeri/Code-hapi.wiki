@@ -1,0 +1,103 @@
+Well, we have added a couple of simple routes/endpoints for our hapi application to serve.
+These are
+* '/'
+* '/debug'
+
+Straight away, we want to think about how to organize our code better.
+
+This gives us a great insight into our code and how we think about it.
+
+In terms of clean code, we would always like to think in terms of one thing at a time, separating concerns, identifying responsibilities and breaking things up into `small components`. In that way, it is easy for us to focus on small things, add, modify, delete and test code. Also, we would like to be able to think as generically as possible so that if we are repeating ourselves over various projects, we would like to think about templating our code away and add new code seamlessly! :)
+
+A great resource for some `clean code` concepts aggregated list is http://www.planetgeek.ch/wp-content/uploads/2013/06/Clean-Code-V2.pdf
+
+So, continuing our pursuit of hapiness(which involves hapi and clean code), we can refactor our code to 
+be a little better.
+
+```js
+var hapi = require('hapi');
+
+
+var connectionOptions = {port : 9001};
+var server = new hapi.Server();
+server.connection(connectionOptions);
+
+
+var routes = require('./routes.js');
+server.route(routes);
+
+function onStart(){
+  console.log("Server has started! ", connectionOptions);
+}
+
+server.start(onStart);
+```
+
+There are no routes defined here. We have taken them out completely. The idea here is we have `resources`. Each resource responds to some path. We can keep these resources in their own separate file. We can then require all the resources of the application via a `routes` file and then just in the server code, just bring in all the routes thus composed and register them.
+
+Our routes.js file would look something like this.
+
+```js
+var home = require('./resources/home/resource.js');
+var debug = require('./resources/debug/resource.js');
+
+var routes = [home, debug];
+
+module.exports = routes;
+``` 
+And our home route definition object is now placed in a `resources/home/resource.js` and similarly our debug route definition is placed in a `resources/home/resource.js`. And they look like this.
+
+``resources/home/resource.js``
+```js
+function handler (request, reply){
+        console.log('A request to base route has been made');
+        reply("Cause i'm happy!");
+}
+
+var home = {
+    path : '/',
+    handler : handler,
+    method: 'GET'
+
+};
+
+module.exports = home;
+
+```
+
+`resources/debug/resource.js`
+```js
+function handler (request, reply){
+        console.log('A request to debug route was made at : ',  new Date());
+        reply(request.server.info);
+}
+
+var debug = {
+    path : '/debug',
+    handler : handler,
+    method: 'GET'
+
+};
+
+
+module.exports = debug;
+```
+
+By observing the code, we have also developed a consistent way of organizing our resources. 
+* All resources live in a resources directory.
+* All resources live in their own folders and are named after the resource, example home and debug.
+* Each resource directory has a resource.js file that exports a route definition object.
+
+Let's say we have a new resource requirement that's described as 
+
+```gerkhin
+
+```
+
+* We just add a new folder called `greeting` under the resources folder. 
+* We add a resource file and define the route definition object inside it.
+* We require the new file in the routes.js and it to the list of the routes.
+
+Now the application can serve up the new route.
+
+Simple! Very simple. 
