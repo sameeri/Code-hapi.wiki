@@ -29,5 +29,5 @@ In my case, there were two issues.
 
 `var port = process.env.PORT || 9001;` and pass it to the connection. 
 
-* Tell heroku to run the command `node index.js` by sepcifying a Procfile.
+* Tell heroku to run the command `web = node index.js` by sepcifying a Procfile. If we don't do this, heroku will try to run npm start.
 
