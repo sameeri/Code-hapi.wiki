@@ -25,6 +25,9 @@ To view logs, run `heroku logs --tail` and you will find the problem.
 
 In my case, there were two issues.
 
-* I had a hard coded port id specified. Each app runs in it's own process and has already a port id assigned to it. We need to use this portid on heroku.
-* 
+* I had a hard coded port id specified. Each app runs in it's own process and has already a port id assigned to it. We need to use this portid on heroku. 
+
+`var port = process.env.PORT || 9001;` and pass it to the connection. 
+
+* Tell heroku to run the command `node index.js` by sepcifying a Procfile.
 
