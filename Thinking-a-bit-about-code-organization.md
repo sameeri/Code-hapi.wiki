@@ -91,13 +91,44 @@ By observing the code, we have also developed a consistent way of organizing our
 Let's say we have a new resource requirement that's described as 
 
 ```gerkhin
-
+Given the server is up and running
+When a request comes to the server's '/greeting/{user}' endpoint
+Then we should serve the message "Yo! {user}" with a user specified
+Then we should serve the message "Hi there! Sorry, what was your name again?" otherwise.
 ```
 
 * We just add a new folder called `greeting` under the resources folder. 
 * We add a resource file and define the route definition object inside it.
 * We require the new file in the routes.js and it to the list of the routes.
 
+```js
+function handler (request, reply){
+        var message = request.params.user ? "Yo! " + request.params.user : "Hi there! Sorry, what was your name again?"
+        reply(message);
+}
+
+var greeting = {
+    path : '/greeting/{user?}',
+    handler : handler,
+    method: 'GET'
+
+};
+
+module.exports = greeting;
+
+```
+and routes.js is modified up.
+
+
+```js
+var home = require('./resources/home/resource.js');
+var debug = require('./resources/debug/resource.js');
+var greeting = require('./resources/greeting/resource.js');
+
+var routes = [home, debug, greeting];
+module.exports = routes;
+```
 Now the application can serve up the new route.
 
 Simple! Very simple. 
+
