@@ -1,8 +1,8 @@
 Saibaba Vinayakaya namaha!
 ------- -----------------
 It's a great morning! You come in. You think what can you not achieve this morning.
-You are interested in the thing called `hapi`.
-
+You are interested in the thing called `hapi`, you go to their home page and explore.
+Now, you would like to test things out.
 Well you start a new project. Run the commands as specified in the `hapi` docs.
 
 ```sh
