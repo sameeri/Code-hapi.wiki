@@ -1,6 +1,6 @@
 Saibaba Vinayakaya namaha!
 ------- -----------------
-It's a great morning! You come in. You think what you cannot achieve this morning.
+It's a great morning! You come in. You think what can you not achieve this morning.
 You are interested in the thing called `hapi`.
 
 Well you start a new project. Run the commands as specified in the `hapi` docs.
