@@ -7,7 +7,14 @@ Straight away, we want to think about how to organize our code better.
 
 This gives us a great insight into our code and how we think about it.
 
-When we speak of clean code, we would always like to `think in terms of one thing at a time`, `separating concerns`, `identifying responsibilities` and `breaking things up` into `small components`. In that way, it is easy for us to `focus on small things`, add, modify, delete and test code. Also, we would like to be able to `think as generically as possible` so that if we are repeating ourselves over various projects, we would like to think about templating our code away and add new code seamlessly! :)
+When we speak of clean code, we would always like to `think in terms of one thing at a time`, `separating concerns`, `identifying responsibilities` and `breaking things up` into `small components`. In that way, it is easy for us to 
+* `focus on small things`
+* add
+* modify
+* delete
+* and test code. 
+
+Also, we would like to be able to `think as generically as possible` so that if we are repeating ourselves over various projects, we would like to think about templating our code away and add new code seamlessly! :)
 
 A great resource for some `clean code` concepts aggregated list is http://www.planetgeek.ch/wp-content/uploads/2013/06/Clean-Code-V2.pdf
 
@@ -17,11 +24,9 @@ be a little better.
 ```js
 var hapi = require('hapi');
 
-
 var connectionOptions = {port : 9001};
 var server = new hapi.Server();
 server.connection(connectionOptions);
-
 
 var routes = require('./routes.js');
 server.route(routes);
@@ -113,7 +118,6 @@ On my local machine, i get this response.
 Wow! Amazing! 
 
 Let's refer to see what hapi has to say about request.server.info. http://hapijs.com/api#serverinfo
-
 
 By observing the code, we have also developed a consistent way of organizing our resources. 
 * All resources live in a resources directory.
