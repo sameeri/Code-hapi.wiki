@@ -21,7 +21,7 @@ This is answered by the `Routing` sub-component of any web app. framework.
 The routing framework enables a developer to specify `endpoints`. These are called `routes`.
 Each route is specified to do something, some `action`. 
 
-The `registration of routes` is usually done at application startup.
+The `registration of routes` is usually done at `application startup`.
 
 When the app. actually starts it knows, what routes it is going to serve and what to do in each case.
 
