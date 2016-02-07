@@ -10,7 +10,7 @@ As a summary, these are things we need to do.
 * Sign up with heroku, if you don't have a login.
 * Download heroku toolbelt and set it up. This provides a command line utility called heroku.
 * Login with `heroku login` command.
-* Setup the app using `heroku create' command. I used `heroku create make-me-hapi`. This creates a heroku remote in git. 
+* Setup the app using `heroku create` command. I used `heroku create make-me-hapi`. This creates a heroku remote in git. 
 * Add what code needs to be deployed to the `master` branch.
 * Run `git push heroku master`
 * This will deploy the app to heroku.
