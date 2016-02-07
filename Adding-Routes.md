@@ -8,7 +8,7 @@ The web application frameworks work off the `http` protocol.
 
 In the internet architecture, most protocols are examples of `Client-Server` model.
 
-Again, the client-server model is built on a request-response model.
+Again, the client-server model is built on a `request-response` model.
 
 The client sends a request. The server responds appropriately.
 
