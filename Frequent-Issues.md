@@ -1,4 +1,4 @@
-These are some of the frequent issues that we noticed in development and usage.
+These are some of the frequent issues that I noticed in development and usage.
 
 
 #### err [TypeError: Cannot use 'in' operator to search for '_id' in blah]
