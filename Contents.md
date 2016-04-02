@@ -38,6 +38,10 @@ Saibaba Vinayakaya namaha!
 * lab 
 * Code coverage
 
+### Setting up a hapi workflow
+* Understanding scaffolding & its power
+* Applying the knowledge to build stuff quickly
+
 ### Beyond Code
 * The hapi philosophy
 * hueniverse
